@@ -47,6 +47,7 @@ export function DecisionForm({ request }: { request: TrainingRequest }) {
     if (outcome === "approved") {
       for (const id of checkIds) if (!checks[id]) found[id] = "checks";
       for (const key of ["venue", "startDate", "endDate"] as const) if (!values[key].trim()) found[key] = "required";
+      if (values.startDate && values.startDate < today()) found.startDate = "startInPast";
       if (values.startDate && values.endDate && values.endDate < values.startDate) found.endDate = "endBeforeStart";
     } else if (!values.reason.trim()) {
       found.reason = "required";
@@ -98,7 +99,7 @@ export function DecisionForm({ request }: { request: TrainingRequest }) {
 
       <Section title={d.schedule} hint={d.scheduleHint}>
         <TextField wide label={d.venue} placeholder={d.venuePlaceholder} value={values.venue} error={errors.venue} onValue={(venue) => set({ venue })} maxLength={100} autoComplete="off" />
-        <TextField type="date" label={d.start} value={values.startDate} error={errors.startDate} onValue={chooseStart} />
+        <TextField type="date" label={d.start} value={values.startDate} min={today()} error={errors.startDate} onValue={chooseStart} />
         <TextField type="date" label={d.end} value={values.endDate} min={values.startDate || undefined} error={errors.endDate} onValue={(endDate) => set({ endDate })} />
       </Section>
 

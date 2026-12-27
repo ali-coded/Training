@@ -5,6 +5,7 @@ export type ErrorKey =
   | "days"
   | "pledge"
   | "signature"
+  | "startInPast"
   | "endBeforeStart"
   | "checks";
 

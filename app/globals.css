@@ -109,7 +109,7 @@ button { cursor: pointer; }
 .signature-images { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); }
 .signature-image { max-width: 340px; }
 .signature-image img { display: block; width: 100%; height: auto; border-block-end: 1px solid var(--field-line); }
-.signature-image figcaption { display: grid; padding-block-start: 6px; font-size: 0.9rem; }
+.signature-image figcaption { display: grid; justify-items: start; padding-block-start: 6px; font-size: 0.9rem; }
 .signature-image figcaption span { color: var(--muted); }
 
 /* Buttons */
@@ -149,12 +149,12 @@ button { cursor: pointer; }
 .desk-list { display: grid; gap: 8px; }
 .request-list { display: grid; gap: 10px; margin-block-start: 6px; }
 .request-list button {
-  width: 100%; display: grid; gap: 4px; text-align: start; padding: 14px 16px;
+  width: 100%; display: grid; justify-items: start; gap: 4px; text-align: start; padding: 14px 16px;
   background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius);
 }
 .request-list button:hover { border-color: var(--blue); }
 .request-list button[aria-pressed="true"] { border-color: var(--blue); box-shadow: 0 0 0 1px var(--blue); }
-.request-list-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 10px; }
+.request-list-top { width: 100%; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 10px; }
 .request-id { color: var(--muted); font-size: 0.88rem; justify-self: start; }
 .desk-back { margin-block-end: 12px; }
 
