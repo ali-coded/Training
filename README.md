@@ -13,3 +13,5 @@ Then open http://localhost:3000
 - `/certificate/[id]` – the printable certificate.
 
 This is a prototype. Requests are saved in the browser only (localStorage), there is no login, and all sample data is made up.
+
+# Training
