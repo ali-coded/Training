@@ -4,7 +4,7 @@ import type { Match } from "./catalog";
 
 const ar = {
   siteName: "طلبات الدورات التدريبية",
-  nav: { label: "التنقل الرئيسي", request: "طلب دورة", training: "إدارة التدريب", mine: "طلباتي" },
+  nav: { label: "التنقل الرئيسي", request: "طلب دورة", training: "إدارة التدريب", mine: "طلباتي", calendar: "التقويم" },
   skip: "انتقل إلى المحتوى",
   demoNote: "نموذج تجريبي: اكتب بيانات وهمية فقط، ولا تستخدم أسماء أو أرقاماً مدنية حقيقية. تُحفظ البيانات في هذا المتصفح فقط.",
   loading: "جارٍ التحميل…",
@@ -101,6 +101,17 @@ const ar = {
     text: (a: string, b: string) => `أنت معفي من البصمة من ${a} إلى ${b}.`,
     officerText: (a: string, b: string) => `الموظف معفي من البصمة من ${a} إلى ${b}. طُبّق الإعفاء تلقائياً مع الموافقة.`,
   },
+  calendar: {
+    title: "تقويم 2027 هجري وميلادي",
+    intro: "الرقم الكبير هو اليوم الميلادي، والرقم الصغير هو اليوم الهجري حسب تقويم أم القرى.",
+    month: "الشهر",
+    previous: "الشهر السابق",
+    next: "الشهر التالي",
+    newMonth: "بداية شهر هجري",
+    today: "اليوم",
+    note: "قد تختلف بداية الأشهر الهجرية يوماً أو يومين حسب رؤية الهلال.",
+    source: "المصدر: Islamic Network",
+  },
   decisionInfo: { decidedOn: "تاريخ القرار", dates: "تاريخ الدورة" },
   dateRange: (a: string, b: string) => `${a} – ${b}`,
   status: {
@@ -137,7 +148,7 @@ export type Dictionary = typeof ar;
 
 const en: Dictionary = {
   siteName: "Training Requests",
-  nav: { label: "Main navigation", request: "Request a course", training: "Training dept.", mine: "My requests" },
+  nav: { label: "Main navigation", request: "Request a course", training: "Training dept.", mine: "My requests", calendar: "Calendar" },
   skip: "Skip to content",
   demoNote: "Prototype: enter made-up details only, never real names or civil IDs. Everything is saved in this browser only.",
   loading: "Loading…",
@@ -233,6 +244,17 @@ const en: Dictionary = {
     title: "Exempt from fingerprint attendance",
     text: (a, b) => `You do not need to clock in by fingerprint from ${a} to ${b}.`,
     officerText: (a, b) => `The employee is exempt from ${a} to ${b}. This was applied automatically with the approval.`,
+  },
+  calendar: {
+    title: "2027 Hijri and Gregorian calendar",
+    intro: "The large number is the Gregorian day. The small number is the Hijri day in the Umm al-Qura calendar.",
+    month: "Month",
+    previous: "Previous month",
+    next: "Next month",
+    newMonth: "Start of a Hijri month",
+    today: "Today",
+    note: "Hijri months can start a day or two later or earlier, depending on the moon sighting.",
+    source: "Source: Islamic Network",
   },
   decisionInfo: { decidedOn: "Decision date", dates: "Course dates" },
   dateRange: (a, b) => `${a} – ${b}`,

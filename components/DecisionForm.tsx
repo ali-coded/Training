@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { specializationMatch } from "@/lib/catalog";
 import { addDays, today } from "@/lib/dates";
+import { formatHijri } from "@/lib/hijri";
 import { decideRequest } from "@/lib/store";
 import type { CheckId, Decision, TrainingRequest } from "@/lib/types";
 import type { Errors } from "@/lib/validation";
@@ -21,7 +22,7 @@ type Values = typeof empty;
 type Key = keyof Values | CheckId;
 
 export function DecisionForm({ request }: { request: TrainingRequest }) {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
   const d = t.training;
   const form = useRef<HTMLDivElement>(null);
   const [checks, setChecks] = useState<Record<CheckId, boolean>>({ specialization: false, forms: false, signatures: false });
@@ -99,8 +100,8 @@ export function DecisionForm({ request }: { request: TrainingRequest }) {
 
       <Section title={d.schedule} hint={d.scheduleHint}>
         <TextField wide label={d.venue} placeholder={d.venuePlaceholder} value={values.venue} error={errors.venue} onValue={(venue) => set({ venue })} maxLength={100} autoComplete="off" />
-        <TextField type="date" label={d.start} value={values.startDate} min={today()} error={errors.startDate} onValue={chooseStart} />
-        <TextField type="date" label={d.end} value={values.endDate} min={values.startDate || undefined} error={errors.endDate} onValue={(endDate) => set({ endDate })} />
+        <TextField type="date" label={d.start} hint={values.startDate && formatHijri(values.startDate, lang)} value={values.startDate} min={today()} error={errors.startDate} onValue={chooseStart} />
+        <TextField type="date" label={d.end} hint={values.endDate && formatHijri(values.endDate, lang)} value={values.endDate} min={values.startDate || undefined} error={errors.endDate} onValue={(endDate) => set({ endDate })} />
       </Section>
 
       <Section title={d.decision}>

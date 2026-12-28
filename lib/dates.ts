@@ -1,3 +1,4 @@
+import { formatHijri } from "./hijri";
 import type { Lang } from "./types";
 
 /** Dates are stored as local calendar days: YYYY-MM-DD. */
@@ -13,7 +14,10 @@ export function addDays(day: string, count: number): string {
   return toDay(new Date(y, m - 1, d + count));
 }
 
-export function formatDay(day: string, lang: Lang): string {
+/** Gregorian first, then the Hijri date in brackets. */
+export const formatDay = (day: string, lang: Lang) => `${formatGregorian(day, lang)} (${formatHijri(day, lang)})`;
+
+export function formatGregorian(day: string, lang: Lang): string {
   const [y, m, d] = day.split("-").map(Number);
   return new Intl.DateTimeFormat(lang === "ar" ? "ar-KW-u-nu-latn-ca-gregory" : "en-GB", {
     day: "numeric",

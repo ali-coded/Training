@@ -12,6 +12,7 @@ export function AppHeader() {
     { href: "/", label: t.nav.request },
     { href: "/training", label: t.nav.training },
     { href: "/requests", label: t.nav.mine },
+    { href: "/calendar", label: t.nav.calendar },
   ];
   return (
     <header className="app-header">

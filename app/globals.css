@@ -158,6 +158,25 @@ button { cursor: pointer; }
 .request-id { color: var(--muted); font-size: 0.88rem; justify-self: start; }
 .desk-back { margin-block-end: 12px; }
 
+/* Calendar */
+.calendar-bar { display: grid; grid-template-columns: 1fr 1fr; align-items: end; gap: 12px; padding: 20px 22px; }
+.calendar-bar .field { grid-column: 1 / -1; grid-row: 1; }
+.calendar-title { padding: 0 22px 14px; }
+.calendar-title p { color: var(--green); font-weight: 600; }
+.calendar { width: 100%; table-layout: fixed; border-collapse: collapse; }
+.calendar th { padding: 8px 2px; background: var(--blue-soft); color: var(--blue); font-size: 0.8rem; font-weight: 600; overflow-wrap: normal; }
+.calendar td { height: 64px; padding: 6px 2px; border: 1px solid var(--line); text-align: center; vertical-align: top; line-height: 1.35; }
+.calendar tr > td:first-child { border-inline-start: 0; }
+.calendar tr > td:last-child { border-inline-end: 0; }
+.calendar time { display: grid; justify-items: center; }
+.calendar-day { font-size: 1.15rem; font-weight: 600; }
+.calendar-hijri { color: var(--green); font-size: 0.86rem; }
+.calendar-new { background: var(--green-soft); }
+.calendar-today { box-shadow: inset 0 0 0 2px var(--blue); }
+.calendar-month { display: none; }
+.calendar-legend { display: grid; gap: 6px; padding: 16px 22px 20px; }
+.calendar-key { display: inline-block; width: 16px; height: 16px; border: 1px solid var(--green); border-radius: 4px; vertical-align: -2px; margin-inline-end: 8px; }
+
 /* Certificate */
 .certificate {
   position: relative; background: var(--paper); color: var(--ink); text-align: center;
@@ -178,6 +197,12 @@ button { cursor: pointer; }
   .desk[data-open="true"] .desk-list, .desk[data-open="false"] .desk-detail { display: none; }
 }
 @media (min-width: 620px) {
+  .calendar-bar { grid-template-columns: auto 1fr auto; }
+  .calendar-bar .field { grid-column: 2; }
+  .calendar-bar .button { grid-row: 1; }
+  .calendar th { font-size: 0.95rem; }
+  .calendar td { height: 84px; padding-block: 10px; }
+  .calendar-month { display: inline; }
   .section-body { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (min-width: 820px) {
