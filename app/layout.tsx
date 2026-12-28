@@ -3,6 +3,7 @@ import { IBM_Plex_Sans_Arabic } from "next/font/google";
 import { cookies } from "next/headers";
 import { AppHeader } from "@/components/AppHeader";
 import { LanguageProvider } from "@/components/LanguageProvider";
+import { Watermark } from "@/components/Watermark";
 import { dictionaries, dirOf, LANG_COOKIE, toLang } from "@/lib/i18n";
 import "./globals.css";
 
@@ -26,6 +27,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <LanguageProvider initialLang={lang}>
           <AppHeader />
           <main id="main">{children}</main>
+          <Watermark />
         </LanguageProvider>
       </body>
     </html>

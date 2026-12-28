@@ -39,8 +39,12 @@ button { cursor: pointer; }
 .stack { display: grid; gap: 14px; grid-column: 1 / -1; }
 .stack > .button { justify-self: start; }
 
+/* Watermark: laid over the white sheets so they do not hide it; multiply keeps the text dark. */
+.watermark { position: fixed; inset: 0; z-index: 1; display: grid; place-items: center; padding: 20px; pointer-events: none; mix-blend-mode: multiply; opacity: 0.2; }
+.watermark img { display: block; width: min(76vw, 460px); height: auto; }
+
 /* Header */
-.app-header { background: var(--blue); color: #fff; }
+.app-header { position: relative; z-index: 2; background: var(--blue); color: #fff; }
 .app-header-inner {
   max-width: 1160px; margin: auto; padding: 12px 20px;
   display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 10px 24px;
