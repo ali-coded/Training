@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { unstable_isUnrecognizedActionError as isOldPage, useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { signIn, signUp } from "@/app/auth/actions";
 import { checkCredentials, type AuthError } from "@/lib/auth";
@@ -27,7 +27,10 @@ export function AuthForm({ mode, next, firstError }: { mode: "login" | "signup";
     const problem = checkCredentials(email.trim(), password, isNew);
     if (problem) return setError(problem);
     start(async () => {
-      const result = await (isNew ? signUp : signIn)(email, password).catch(() => ({ error: "failed" as const }));
+      const result = await (isNew ? signUp : signIn)(email, password).catch((e: unknown) => ({
+        // The site was updated after this page was opened, so the server no longer knows this form.
+        error: isOldPage(e) ? ("stale" as const) : ("failed" as const),
+      }));
       if ("error" in result) return setError(result.error);
       setError(undefined);
       setPassword("");

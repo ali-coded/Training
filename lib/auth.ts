@@ -1,4 +1,4 @@
-export type AuthError = "email" | "password" | "wrong" | "unconfirmed" | "tooMany" | "link" | "failed";
+export type AuthError = "email" | "password" | "wrong" | "unconfirmed" | "tooMany" | "link" | "stale" | "failed";
 
 /** "in": signed in. "check": a confirmation email is on its way. */
 export type AuthResult = { done: "in" | "check" } | { error: AuthError };
