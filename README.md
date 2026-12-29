@@ -5,6 +5,11 @@ A bilingual (Arabic / English) Next.js site for requesting training courses.
     npm install
     npm run dev
 
+Before the first run, create `.env.local` with the Supabase address and publishable key. Never commit this file:
+
+    NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
+    NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=your-publishable-key
+
 Then open http://localhost:3000
 
 - `/` – the employee fills in the request, signs the pledge, and the manager signs.
@@ -15,6 +20,8 @@ Then open http://localhost:3000
 
 The 2027 Hijri dates (Umm al-Qura) come from the Islamic Network API and are saved in `lib/hijri-2027.json`. To download them again: `node scripts/fetch-hijri.mjs 2027`
 
-This is a prototype. Requests are saved in the browser only (localStorage), there is no login, and all sample data is made up.
+Courses and requests are saved in Supabase, in the tables `courses` and `requests`. People sign in with an email and password. Employees see their own requests only. Accounts listed in the table `training_staff` see and decide all requests.
+
+This is a prototype. Use made-up data only.
 
 # Training

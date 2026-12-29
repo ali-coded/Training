@@ -1,7 +1,7 @@
 "use client";
 
 import { formatDay } from "@/lib/dates";
-import { statusOf } from "@/lib/store";
+import { statusOf } from "@/lib/status";
 import type { Decision, TrainingRequest } from "@/lib/types";
 import { ButtonLink } from "./Button";
 import { DetailList, type Detail } from "./DetailList";
@@ -14,7 +14,7 @@ export function DecisionSummary({ request, decision, audience }: {
   decision: Decision;
   audience: "employee" | "officer";
 }) {
-  const { t, tx, lang } = useLanguage();
+  const { t, lang } = useLanguage();
   const status = statusOf(request);
   const start = decision.startDate ? formatDay(decision.startDate, lang) : "";
   const end = decision.endDate ? formatDay(decision.endDate, lang) : "";
@@ -22,12 +22,12 @@ export function DecisionSummary({ request, decision, audience }: {
   const items: Detail[] = [{ label: t.decisionInfo.decidedOn, value: formatDay(decision.decidedOn, lang) }];
   if (decision.outcome === "approved") {
     items.push(
-      { label: t.training.venue, value: tx(decision.venue ?? "") },
+      { label: t.training.venue, value: decision.venue ?? "" },
       { label: t.decisionInfo.dates, value: t.dateRange(start, end) },
       { label: t.form.duration, value: t.days(request.days) },
     );
   } else {
-    items.push({ label: t.training.reason, value: tx(decision.reason ?? "") });
+    items.push({ label: t.training.reason, value: decision.reason ?? "" });
   }
 
   return (
@@ -43,7 +43,7 @@ export function DecisionSummary({ request, decision, audience }: {
         </Notice>
       )}
       <DetailList items={items} />
-      <SignatureImage label={t.training.officerSignature} name={tx(decision.officer)} src={decision.signature} />
+      <SignatureImage label={t.training.officerSignature} name={decision.officer} src={decision.signature} />
     </div>
   );
 }

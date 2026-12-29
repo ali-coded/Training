@@ -1,0 +1,48 @@
+"use server";
+
+import { revalidatePath } from "next/cache";
+import { headers } from "next/headers";
+import { checkCredentials, type AuthError, type AuthResult } from "@/lib/auth";
+import { supabase } from "@/lib/supabase";
+
+function explain(code: string | undefined): AuthError {
+  switch (code) {
+    case "invalid_credentials": return "wrong";
+    case "email_not_confirmed": return "unconfirmed";
+    case "email_address_invalid": case "email_address_not_authorized": case "validation_failed": return "email";
+    case "weak_password": return "password";
+    case "over_email_send_rate_limit": case "over_request_rate_limit": return "tooMany";
+    default:
+      console.error("Supabase: sign-in failed", code);
+      return "failed";
+  }
+}
+
+export async function signIn(rawEmail: string, rawPassword: string): Promise<AuthResult> {
+  const email = String(rawEmail).trim();
+  const password = String(rawPassword);
+  const problem = checkCredentials(email, password, false);
+  if (problem) return { error: problem };
+  const { error } = await (await supabase()).auth.signInWithPassword({ email, password });
+  if (error) return { error: explain(error.code) };
+  revalidatePath("/", "layout");
+  return { done: "in" };
+}
+
+export async function signUp(rawEmail: string, rawPassword: string): Promise<AuthResult> {
+  const email = String(rawEmail).trim();
+  const password = String(rawPassword);
+  const problem = checkCredentials(email, password, true);
+  if (problem) return { error: problem };
+  const origin = (await headers()).get("origin") ?? "http://localhost:3000";
+  const { data, error } = await (await supabase()).auth.signUp({ email, password, options: { emailRedirectTo: `${origin}/auth/callback` } });
+  if (error) return { error: explain(error.code) };
+  if (!data.session) return { done: "check" };
+  revalidatePath("/", "layout");
+  return { done: "in" };
+}
+
+export async function signOut(): Promise<void> {
+  await (await supabase()).auth.signOut({ scope: "local" });
+  revalidatePath("/", "layout");
+}

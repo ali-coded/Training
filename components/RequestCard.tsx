@@ -1,21 +1,19 @@
 "use client";
 
-import { statusOf } from "@/lib/store";
+import { statusOf } from "@/lib/status";
 import type { TrainingRequest } from "@/lib/types";
 import { DecisionSummary } from "./DecisionSummary";
 import { useLanguage } from "./LanguageProvider";
 import { StatusBadge } from "./StatusBadge";
-import { useCourseName } from "./useCourseName";
 
 export function RequestCard({ request }: { request: TrainingRequest }) {
   const { t, tx } = useLanguage();
-  const courseName = useCourseName();
   return (
     <article className="sheet">
       <header className="sheet-head">
         <div>
-          <h2 dir="auto">{courseName(request)}</h2>
-          <p className="muted"><bdi>{tx(request.name)}</bdi> · <bdi dir="ltr">{request.id}</bdi></p>
+          <h2 dir="auto">{tx(request.course)}</h2>
+          <p className="muted"><bdi>{request.name}</bdi> · <bdi dir="ltr">{request.id}</bdi></p>
         </div>
         <StatusBadge status={statusOf(request)} />
       </header>

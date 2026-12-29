@@ -1,10 +1,11 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef, useState, useTransition } from "react";
 import { flushSync } from "react-dom";
-import { courses, departments, OTHER, specializations } from "@/lib/catalog";
-import { addRequest } from "@/lib/store";
-import { digitsOnly, isCivilId, isDays, isPhone, type Errors } from "@/lib/validation";
+import { submitRequest } from "@/app/actions";
+import { departments, OTHER, specializations } from "@/lib/catalog";
+import type { Course } from "@/lib/types";
+import { digitsOnly, emptyRequest, hasErrors, validateRequest, type Errors, type RequestInput } from "@/lib/validation";
 import { Button } from "./Button";
 import { CheckField, SelectField, TextField } from "./Field";
 import { focusFirstError } from "./focusFirstError";
@@ -15,47 +16,18 @@ import { RequestSent } from "./RequestSent";
 import { Section } from "./Section";
 import { SignaturePad } from "./SignaturePad";
 
-const empty = {
-  name: "",
-  civilId: "",
-  phone: "",
-  department: "",
-  specialization: "",
-  course: "",
-  customCourse: "",
-  days: "",
-  pledge: false,
-  employeeSignature: "",
-  manager: "",
-  managerSignature: "",
-};
-
-type Values = typeof empty;
+type Values = RequestInput;
 type Key = keyof Values;
 
-function validate(v: Values): Errors<Key> {
-  const errors: Errors<Key> = {};
-  for (const key of ["name", "department", "specialization", "course", "manager"] as const) {
-    if (!v[key].trim()) errors[key] = "required";
-  }
-  if (!isCivilId(v.civilId)) errors.civilId = "civilId";
-  if (!isPhone(v.phone)) errors.phone = "phone";
-  if (v.course === OTHER && !v.customCourse.trim()) errors.customCourse = "required";
-  if (!isDays(v.days)) errors.days = "days";
-  if (!v.pledge) errors.pledge = "pledge";
-  if (!v.employeeSignature) errors.employeeSignature = "signature";
-  if (!v.managerSignature) errors.managerSignature = "signature";
-  return errors;
-}
-
-export function RequestForm() {
+export function RequestForm({ courses }: { courses: Course[] }) {
   const { t, lang } = useLanguage();
   const f = t.form;
   const form = useRef<HTMLFormElement>(null);
-  const [values, setValues] = useState<Values>(empty);
+  const [values, setValues] = useState<Values>(emptyRequest);
   const [errors, setErrors] = useState<Errors<Key>>({});
   const [saveFailed, setSaveFailed] = useState(false);
   const [sentId, setSentId] = useState<string | null>(null);
+  const [saving, startSaving] = useTransition();
 
   function set(change: Partial<Values>) {
     setValues((old) => ({ ...old, ...change }));
@@ -73,30 +45,20 @@ export function RequestForm() {
 
   function submit(e: React.FormEvent) {
     e.preventDefault();
-    const found = validate(values);
-    if (Object.keys(found).length) {
+    const found = validateRequest(values);
+    if (hasErrors(found)) {
       flushSync(() => setErrors(found));
       focusFirstError(form.current);
       return;
     }
-    const id = addRequest({
-      name: values.name.trim(),
-      civilId: values.civilId,
-      phone: values.phone,
-      department: values.department,
-      specialization: values.specialization,
-      course: values.course,
-      customCourse: values.course === OTHER ? values.customCourse.trim() : undefined,
-      days: Number(values.days),
-      employeeSignature: values.employeeSignature,
-      manager: values.manager.trim(),
-      managerSignature: values.managerSignature,
+    startSaving(async () => {
+      const id = await submitRequest(values).catch(() => null);
+      setSaveFailed(!id);
+      if (id) {
+        setSentId(id);
+        window.scrollTo(0, 0);
+      }
     });
-    setSaveFailed(!id);
-    if (id) {
-      setSentId(id);
-      window.scrollTo(0, 0);
-    }
   }
 
   if (sentId) {
@@ -104,7 +66,7 @@ export function RequestForm() {
       <RequestSent
         id={sentId}
         onAnother={() => {
-          setValues(empty);
+          setValues(emptyRequest);
           setSentId(null);
         }}
       />
@@ -146,9 +108,9 @@ export function RequestForm() {
         </Section>
 
         <div className="sheet-foot">
-          {Object.keys(errors).length > 0 && <Notice tone="bad" alert>{f.fix}</Notice>}
+          {hasErrors(errors) && <Notice tone="bad" alert>{f.fix}</Notice>}
           {saveFailed && <Notice tone="bad" alert>{t.saveError}</Notice>}
-          <Button type="submit">{f.submit}</Button>
+          <Button type="submit" disabled={saving}>{saving ? t.saving : f.submit}</Button>
         </div>
       </form>
     </div>

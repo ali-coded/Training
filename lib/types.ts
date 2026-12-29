@@ -1,6 +1,6 @@
 export type Lang = "ar" | "en";
 
-/** Sample data is bilingual; anything a person types is a plain string. */
+/** Course names are bilingual; anything a person types is a plain string. */
 export type Text = string | { ar: string; en: string };
 
 export type Status = "pending" | "approved" | "rejected" | "completed";
@@ -9,11 +9,11 @@ export type CheckId = "specialization" | "forms" | "signatures";
 
 export type Decision = {
   outcome: "approved" | "rejected";
-  officer: Text;
+  officer: string;
   signature: string;
   decidedOn: string;
-  reason?: Text;
-  venue?: Text;
+  reason?: string;
+  venue?: string;
   startDate?: string;
   endDate?: string;
 };
@@ -21,20 +21,22 @@ export type Decision = {
 export type TrainingRequest = {
   id: string;
   submittedOn: string;
-  name: Text;
+  name: string;
   civilId: string;
   phone: string;
   department: string;
   specialization: string;
-  /** Catalogue id, or "other" together with customCourse. */
-  course: string;
-  customCourse?: string;
+  course: Text;
+  /** Specializations that suit the course; null when the course was typed by hand. */
+  courseFields: string[] | null;
   days: number;
   employeeSignature: string;
-  manager: Text;
+  manager: string;
   managerSignature: string;
   decision?: Decision;
   completedOn?: string;
 };
 
-export type NewRequest = Omit<TrainingRequest, "id" | "submittedOn" | "decision" | "completedOn">;
+export type Viewer = { id: string; email: string; isTraining: boolean };
+
+export type Course = { id: string; ar: string; en: string; days: number };

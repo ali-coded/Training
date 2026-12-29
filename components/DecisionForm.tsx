@@ -1,13 +1,13 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef, useState, useTransition } from "react";
 import { flushSync } from "react-dom";
+import { decideRequest } from "@/app/actions";
 import { specializationMatch } from "@/lib/catalog";
 import { addDays, today } from "@/lib/dates";
 import { formatHijri } from "@/lib/hijri";
-import { decideRequest } from "@/lib/store";
-import type { CheckId, Decision, TrainingRequest } from "@/lib/types";
-import type { Errors } from "@/lib/validation";
+import type { Decision, TrainingRequest } from "@/lib/types";
+import { checkIds, emptyDecision, hasErrors, validateDecision, type DecisionInput, type Errors } from "@/lib/validation";
 import { Button } from "./Button";
 import { CheckField, TextAreaField, TextField } from "./Field";
 import { focusFirstError } from "./focusFirstError";
@@ -16,64 +16,39 @@ import { Notice } from "./Notice";
 import { Section } from "./Section";
 import { SignaturePad } from "./SignaturePad";
 
-const checkIds: CheckId[] = ["specialization", "forms", "signatures"];
-const empty = { venue: "", startDate: "", endDate: "", reason: "", officer: "", signature: "" };
-type Values = typeof empty;
-type Key = keyof Values | CheckId;
+type Values = DecisionInput;
+type Key = keyof Values;
 
 export function DecisionForm({ request }: { request: TrainingRequest }) {
   const { t, lang } = useLanguage();
   const d = t.training;
   const form = useRef<HTMLDivElement>(null);
-  const [checks, setChecks] = useState<Record<CheckId, boolean>>({ specialization: false, forms: false, signatures: false });
-  const [values, setValues] = useState<Values>(empty);
+  const [values, setValues] = useState<Values>(emptyDecision);
   const [errors, setErrors] = useState<Errors<Key>>({});
   const [saveFailed, setSaveFailed] = useState(false);
-
-  function clearErrors(keys: string[]) {
-    setErrors((old) => Object.fromEntries(Object.entries(old).filter(([key]) => !keys.includes(key))));
-  }
+  const [saving, startSaving] = useTransition();
 
   function set(change: Partial<Values>) {
     setValues((old) => ({ ...old, ...change }));
-    clearErrors(Object.keys(change));
+    setErrors((old) => Object.fromEntries(Object.entries(old).filter(([key]) => !(key in change))));
   }
 
   function chooseStart(startDate: string) {
     set(startDate ? { startDate, endDate: addDays(startDate, request.days - 1) } : { startDate });
   }
 
-  function validate(outcome: Decision["outcome"]): Errors<Key> {
-    const found: Errors<Key> = {};
-    if (outcome === "approved") {
-      for (const id of checkIds) if (!checks[id]) found[id] = "checks";
-      for (const key of ["venue", "startDate", "endDate"] as const) if (!values[key].trim()) found[key] = "required";
-      if (values.startDate && values.startDate < today()) found.startDate = "startInPast";
-      if (values.startDate && values.endDate && values.endDate < values.startDate) found.endDate = "endBeforeStart";
-    } else if (!values.reason.trim()) {
-      found.reason = "required";
-    }
-    if (!values.officer.trim()) found.officer = "required";
-    if (!values.signature) found.signature = "signature";
-    return found;
-  }
-
   function decide(outcome: Decision["outcome"]) {
-    const found = validate(outcome);
+    const found = validateDecision(values, outcome);
     flushSync(() => setErrors(found));
-    if (Object.keys(found).length) {
+    if (hasErrors(found)) {
       focusFirstError(form.current);
       return;
     }
-    const signed = { outcome, officer: values.officer.trim(), signature: values.signature, decidedOn: today() };
-    const saved = decideRequest(
-      request.id,
-      outcome === "approved"
-        ? { ...signed, venue: values.venue.trim(), startDate: values.startDate, endDate: values.endDate }
-        : { ...signed, reason: values.reason.trim() },
-    );
-    setSaveFailed(!saved);
-    if (saved) window.scrollTo(0, 0);
+    startSaving(async () => {
+      const saved = await decideRequest(request.id, outcome, values).catch(() => false);
+      setSaveFailed(!saved);
+      if (saved) window.scrollTo(0, 0);
+    });
   }
 
   const match = specializationMatch(request);
@@ -87,12 +62,9 @@ export function DecisionForm({ request }: { request: TrainingRequest }) {
             <CheckField
               key={id}
               label={d.checks[id]}
-              checked={checks[id]}
+              checked={values[id]}
               error={errors[id]}
-              onValue={(checked) => {
-                setChecks((old) => ({ ...old, [id]: checked }));
-                clearErrors([id]);
-              }}
+              onValue={(checked) => set({ [id]: checked })}
             />
           ))}
         </div>
@@ -111,11 +83,11 @@ export function DecisionForm({ request }: { request: TrainingRequest }) {
       </Section>
 
       <div className="sheet-foot">
-        {Object.keys(errors).length > 0 && <Notice tone="bad" alert>{d.fix}</Notice>}
+        {hasErrors(errors) && <Notice tone="bad" alert>{d.fix}</Notice>}
         {saveFailed && <Notice tone="bad" alert>{t.saveError}</Notice>}
         <div className="button-row">
-          <Button onClick={() => decide("approved")}>{d.approve}</Button>
-          <Button variant="danger" onClick={() => decide("rejected")}>{d.reject}</Button>
+          <Button disabled={saving} onClick={() => decide("approved")}>{saving ? t.saving : d.approve}</Button>
+          <Button variant="danger" disabled={saving} onClick={() => decide("rejected")}>{d.reject}</Button>
         </div>
       </div>
     </div>

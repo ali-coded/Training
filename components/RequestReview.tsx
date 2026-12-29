@@ -2,7 +2,7 @@
 
 import { departments, findOption, specializations } from "@/lib/catalog";
 import { formatDay } from "@/lib/dates";
-import { statusOf } from "@/lib/store";
+import { statusOf } from "@/lib/status";
 import type { TrainingRequest } from "@/lib/types";
 import { DecisionForm } from "./DecisionForm";
 import { DecisionSummary } from "./DecisionSummary";
@@ -12,16 +12,14 @@ import { useLanguage } from "./LanguageProvider";
 import { Section } from "./Section";
 import { SignatureImage } from "./SignatureImage";
 import { StatusBadge } from "./StatusBadge";
-import { useCourseName } from "./useCourseName";
 
 export function RequestReview({ request }: { request: TrainingRequest }) {
   const { t, tx, lang } = useLanguage();
-  const courseName = useCourseName();
   const status = statusOf(request);
   return (
     <article className="sheet">
       <header className="sheet-head">
-        <h2 dir="auto">{tx(request.name)}</h2>
+        <h2 dir="auto">{request.name}</h2>
         <StatusBadge status={status} />
       </header>
       <Section title={t.training.details}>
@@ -31,15 +29,15 @@ export function RequestReview({ request }: { request: TrainingRequest }) {
             { label: t.form.phone, value: request.phone, numeric: true },
             { label: t.form.department, value: findOption(departments, request.department)?.[lang] ?? "" },
             { label: t.form.specialization, value: findOption(specializations, request.specialization)?.[lang] ?? "" },
-            { label: t.form.courseName, value: courseName(request) },
+            { label: t.form.courseName, value: tx(request.course) },
             { label: t.form.duration, value: t.days(request.days) },
             { label: t.form.sentText, value: request.id, numeric: true },
             { label: t.training.submittedOn, value: formatDay(request.submittedOn, lang) },
           ]}
         />
         <div className="signature-images">
-          <SignatureImage label={t.form.employeeSignature} name={tx(request.name)} src={request.employeeSignature} />
-          <SignatureImage label={t.form.managerSignature} name={tx(request.manager)} src={request.managerSignature} />
+          <SignatureImage label={t.form.employeeSignature} name={request.name} src={request.employeeSignature} />
+          <SignatureImage label={t.form.managerSignature} name={request.manager} src={request.managerSignature} />
         </div>
       </Section>
       {request.decision ? (

@@ -1,15 +1,13 @@
 "use client";
 
-import { completionDay, useRequests } from "@/lib/store";
+import { completionDay } from "@/lib/status";
+import type { TrainingRequest } from "@/lib/types";
 import { Button, ButtonLink } from "./Button";
 import { Certificate } from "./Certificate";
 import { useLanguage } from "./LanguageProvider";
 
-export function CertificateView({ id }: { id: string }) {
+export function CertificateView({ request }: { request?: TrainingRequest }) {
   const { t } = useLanguage();
-  const requests = useRequests();
-  if (!requests) return <p className="page">{t.loading}</p>;
-  const request = requests.find((r) => r.id === id);
   const issuedOn = request && completionDay(request);
   return (
     <div className="page certificate-page">

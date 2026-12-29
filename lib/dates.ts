@@ -7,7 +7,8 @@ export function toDay(date: Date): string {
   return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
 }
 
-export const today = () => toDay(new Date());
+/** The day in Kuwait, so the server and every browser agree. */
+export const today = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kuwait", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
 
 export function addDays(day: string, count: number): string {
   const [y, m, d] = day.split("-").map(Number);

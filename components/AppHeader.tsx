@@ -2,18 +2,22 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import type { Viewer } from "@/lib/types";
 import { useLanguage } from "./LanguageProvider";
 import { LanguageToggle } from "./LanguageToggle";
 
-export function AppHeader() {
+export function AppHeader({ viewer }: { viewer: Viewer | null }) {
   const { t } = useLanguage();
   const path = usePathname();
-  const links = [
-    { href: "/", label: t.nav.request },
-    { href: "/training", label: t.nav.training },
-    { href: "/requests", label: t.nav.mine },
-    { href: "/calendar", label: t.nav.calendar },
-  ];
+  const calendar = { href: "/calendar", label: t.nav.calendar };
+  const links = viewer
+    ? [
+        { href: "/", label: t.nav.request },
+        ...(viewer.isTraining ? [{ href: "/training", label: t.nav.training }] : []),
+        { href: "/requests", label: t.nav.mine },
+        calendar,
+      ]
+    : [{ href: "/login", label: t.auth.signIn }, { href: "/signup", label: t.auth.signUp }, calendar];
   return (
     <header className="app-header">
       <a className="skip-link" href="#main">{t.skip}</a>

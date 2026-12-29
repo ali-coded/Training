@@ -1,16 +1,16 @@
 "use client";
 
 import { useState } from "react";
-import { statusOf, useRequests } from "@/lib/store";
+import { statusOf } from "@/lib/status";
+import type { TrainingRequest } from "@/lib/types";
 import { Button } from "./Button";
 import { useLanguage } from "./LanguageProvider";
 import { PageHeading } from "./PageHeading";
 import { RequestList } from "./RequestList";
 import { RequestReview } from "./RequestReview";
 
-export function TrainingDesk() {
+export function TrainingDesk({ requests }: { requests: TrainingRequest[] }) {
   const { t } = useLanguage();
-  const requests = useRequests();
   const [selectedId, setSelectedId] = useState<string | null>(null);
 
   function select(id: string | null) {
@@ -18,7 +18,6 @@ export function TrainingDesk() {
     window.scrollTo(0, 0);
   }
 
-  if (!requests) return <p className="page">{t.loading}</p>;
   const selected = requests.find((r) => r.id === selectedId);
   const waiting = requests.filter((r) => statusOf(r) === "pending").length;
 
