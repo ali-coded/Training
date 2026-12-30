@@ -66,11 +66,11 @@ button { cursor: pointer; }
 
 .account-bar { max-width: 1160px; margin: auto; padding: 10px 20px 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 16px; font-size: 0.92rem; }
 
-.account-link { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; min-width: 0; color: var(--ink); text-decoration: none; font-weight: 600; }
+.account-link { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; min-width: 44px; color: var(--ink); text-decoration: none; font-weight: 600; }
 .account-link:hover { text-decoration: underline; }
-.avatar { flex: none; width: 36px; height: 36px; display: inline-grid; place-items: center; overflow: hidden; border-radius: 50%; background: var(--blue); color: #fff; font-weight: 700; line-height: 1; }
+.avatar { flex: none; width: 36px; height: 36px; display: inline-grid; overflow: hidden; border: 1px solid var(--line); border-radius: 50%; background: #fff; }
 .avatar img { width: 100%; height: 100%; object-fit: cover; }
-.avatar-large { width: 96px; height: 96px; font-size: 2.4rem; }
+.avatar-large { width: 96px; height: 96px; }
 
 /* Profile and people */
 .photo-picker { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 22px; }
