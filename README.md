@@ -13,7 +13,7 @@ Before the first run, create `.env.local` with the Supabase address and publisha
 Then open http://localhost:3000
 
 - `/` – the employee fills in the request, signs the pledge, and the manager signs.
-- `/training` – the training department reviews, signs, and approves or rejects.
+- `/training` – the training department's own site, with its own sign-in at `/training/login`. Staff review, sign, and approve or reject. The employee site never links to it.
 - `/requests` – the employee sees the decision, the fingerprint exemption and the certificate.
 - `/calendar` – the 2027 calendar, Gregorian and Hijri.
 - `/certificate/[id]` – the printable certificate.

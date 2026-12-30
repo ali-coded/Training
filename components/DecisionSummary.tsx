@@ -39,7 +39,7 @@ export function DecisionSummary({ request, decision, audience }: {
       )}
       {status === "completed" && (
         <Notice tone="good" title={audience === "employee" ? t.mine.certificateReady : t.status.completed}>
-          <ButtonLink href={`/certificate/${request.id}`}>{t.mine.certificate}</ButtonLink>
+          <ButtonLink href={`/certificate/${request.id}`} target={audience === "officer" ? "_blank" : undefined}>{t.mine.certificate}</ButtonLink>
         </Notice>
       )}
       <DetailList items={items} />

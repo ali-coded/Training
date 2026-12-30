@@ -5,7 +5,8 @@ import type { Match } from "./catalog";
 
 const ar = {
   siteName: "طلبات الدورات التدريبية",
-  nav: { label: "التنقل الرئيسي", request: "طلب دورة", training: "إدارة التدريب", mine: "طلباتي", calendar: "التقويم" },
+  trainingSiteName: "إدارة التدريب",
+  nav: { label: "التنقل الرئيسي", request: "طلب دورة", review: "مراجعة الطلبات", mine: "طلباتي", calendar: "التقويم" },
   skip: "انتقل إلى المحتوى",
   demoNote: "نموذج تجريبي: اكتب بيانات وهمية فقط، ولا تستخدم أسماء أو أرقاماً مدنية حقيقية.",
   loadError: "تعذّر الاتصال بقاعدة البيانات. حدّث الصفحة بعد قليل.",
@@ -107,6 +108,8 @@ const ar = {
   auth: {
     signInTitle: "تسجيل الدخول",
     signInIntro: "ادخل بحسابك لتقديم طلب دورة ومتابعة طلباتك.",
+    trainingIntro: "هذا الدخول لموظفي إدارة التدريب فقط.",
+    employeeSite: "الذهاب إلى موقع الموظفين",
     signUpTitle: "إنشاء حساب",
     signUpIntro: "اكتب بريدك واختر كلمة مرور، ثم أكّد الحساب من رسالة تصل إلى بريدك.",
     email: "البريد الإلكتروني",
@@ -186,7 +189,8 @@ export type Dictionary = typeof ar;
 
 const en: Dictionary = {
   siteName: "Training Requests",
-  nav: { label: "Main navigation", request: "Request a course", training: "Training dept.", mine: "My requests", calendar: "Calendar" },
+  trainingSiteName: "Training Department",
+  nav: { label: "Main navigation", request: "Request a course", review: "Review requests", mine: "My requests", calendar: "Calendar" },
   skip: "Skip to content",
   demoNote: "Prototype: enter made-up details only, never real names or civil IDs.",
   loadError: "Could not reach the database. Refresh the page in a moment.",
@@ -288,6 +292,8 @@ const en: Dictionary = {
   auth: {
     signInTitle: "Sign in",
     signInIntro: "Use your account to request a course and follow your requests.",
+    trainingIntro: "This sign-in is for training department staff only.",
+    employeeSite: "Go to the employee site",
     signUpTitle: "Create an account",
     signUpIntro: "Enter your email and choose a password, then confirm the account from the message we send you.",
     email: "Email",

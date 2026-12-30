@@ -11,10 +11,11 @@ import { useLanguage } from "./LanguageProvider";
 import { Notice } from "./Notice";
 import { PageHeading } from "./PageHeading";
 
-export function AuthForm({ mode, next, firstError }: { mode: "login" | "signup"; next: string; firstError?: AuthError }) {
+export function AuthForm({ mode, next, firstError }: { mode: "login" | "signup" | "training"; next: string; firstError?: AuthError }) {
   const { t } = useLanguage();
   const a = t.auth;
   const isNew = mode === "signup";
+  const isTraining = mode === "training";
   const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -53,15 +54,17 @@ export function AuthForm({ mode, next, firstError }: { mode: "login" | "signup";
 
   return (
     <div className="page page-form">
-      <PageHeading title={isNew ? a.signUpTitle : a.signInTitle} intro={isNew ? a.signUpIntro : a.signInIntro} />
+      <PageHeading title={isNew ? a.signUpTitle : a.signInTitle} intro={isNew ? a.signUpIntro : isTraining ? a.trainingIntro : a.signInIntro} />
       <form className="sheet auth-form" onSubmit={submit} noValidate>
         {error && <Notice tone="bad" alert>{a.errors[error]}</Notice>}
         <TextField label={a.email} type="email" name="email" dir="ltr" autoComplete="email" maxLength={200} value={email} onValue={setEmail} />
         <TextField label={a.password} hint={isNew ? a.passwordHint : undefined} type="password" name="password" dir="ltr" autoComplete={isNew ? "new-password" : "current-password"} maxLength={72} value={password} onValue={setPassword} />
         <Button type="submit" disabled={busy}>{busy ? a.wait : isNew ? a.signUp : a.signIn}</Button>
-        <p>
-          {isNew ? a.haveAccount : a.noAccount} <Link href={isNew ? "/login" : "/signup"}>{isNew ? a.signIn : a.signUp}</Link>
-        </p>
+        {!isTraining && (
+          <p>
+            {isNew ? a.haveAccount : a.noAccount} <Link href={isNew ? "/login" : "/signup"}>{isNew ? a.signIn : a.signUp}</Link>
+          </p>
+        )}
       </form>
     </div>
   );

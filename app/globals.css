@@ -57,7 +57,7 @@ button { cursor: pointer; }
 }
 .app-header nav a:hover { background: #ffffff1f; }
 .app-header nav a[aria-current] { background: #fff; color: var(--blue); font-weight: 600; }
-.lang-toggle { min-height: 44px; padding: 4px 16px; border: 1px solid #ffffff8c; border-radius: 8px; background: none; color: #fff; }
+.lang-toggle { grid-column: -2 / -1; grid-row: 1; min-height: 44px; padding: 4px 16px; border: 1px solid #ffffff8c; border-radius: 8px; background: none; color: #fff; }
 .lang-toggle:hover { background: #ffffff1f; }
 .app-header :focus-visible { outline-color: #fff; }
 .skip-link { position: absolute; inset-block-start: -100px; inset-inline-start: 12px; background: #fff; color: var(--blue); padding: 10px 16px; border-radius: 8px; z-index: 5; }
