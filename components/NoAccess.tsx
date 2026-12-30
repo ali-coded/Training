@@ -9,7 +9,7 @@ export function NoAccess() {
   return (
     <div className="page page-narrow">
       <Notice tone="warn">{t.auth.trainingOnly}</Notice>
-      <div className="button-row"><ButtonLink href="/">{t.auth.employeeSite}</ButtonLink></div>
+      <div className="button-row"><ButtonLink href="/request">{t.auth.employeeSite}</ButtonLink></div>
     </div>
   );
 }

@@ -1,3 +1,5 @@
+import { EMPLOYEE_HOME } from "./site";
+
 export type AuthError = "email" | "password" | "wrong" | "unconfirmed" | "tooMany" | "link" | "stale" | "failed";
 
 /** "in": signed in. "check": a confirmation email is on its way. */
@@ -14,4 +16,4 @@ export function checkCredentials(email: string, password: string, isNew: boolean
 }
 
 /** Only pages of this site may follow a sign-in. */
-export const safeNext = (value: unknown) => (typeof value === "string" && /^\/(?!\/)[A-Za-z0-9/-]*$/.test(value) ? value : "/");
+export const safeNext = (value: unknown) => (typeof value === "string" && /^\/(?!\/)[A-Za-z0-9/-]*$/.test(value) ? value : EMPLOYEE_HOME);

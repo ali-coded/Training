@@ -14,7 +14,7 @@ export function MyRequests({ requests }: { requests: TrainingRequest[] }) {
       {requests.length === 0 && (
         <div className="empty">
           <p>{t.mine.empty}</p>
-          <ButtonLink href="/">{t.nav.request}</ButtonLink>
+          <ButtonLink href="/request">{t.nav.request}</ButtonLink>
         </div>
       )}
       {requests.map((r) => <RequestCard key={r.id} request={r} />)}

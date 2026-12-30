@@ -49,7 +49,8 @@ button { cursor: pointer; }
   max-width: 1160px; margin: auto; padding: 12px 20px;
   display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 10px 24px;
 }
-.brand { font-weight: 700; font-size: 1.1rem; }
+.brand { justify-self: start; display: inline-flex; align-items: center; min-height: 44px; color: #fff; text-decoration: none; font-weight: 700; font-size: 1.1rem; }
+.brand:hover { text-decoration: underline; }
 .app-header nav { grid-column: 1 / -1; grid-row: 2; display: flex; gap: 4px; }
 .app-header nav a {
   flex: 1; display: grid; place-items: center; min-height: 44px; padding: 6px 10px;
@@ -84,6 +85,9 @@ button { cursor: pointer; }
 .section-body { display: grid; gap: 18px; grid-template-columns: minmax(0, 1fr); align-items: start; }
 .section-body > .notice, .section-body > .pledge, .section-body > .check-field, .section-body > .signature,
 .section-body > .details, .signature-images, .field-wide { grid-column: 1 / -1; }
+.choices { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+.choice { padding: 28px 24px; display: grid; gap: 20px; grid-template-rows: 1fr auto; }
+.choice .button { min-height: 60px; font-size: 1.1rem; }
 .empty { background: var(--paper); border: 1px dashed var(--field-line); border-radius: var(--radius); padding: 40px 22px; text-align: center; color: var(--muted); display: grid; gap: 14px; justify-items: center; }
 .sent { padding: 40px 28px; display: grid; gap: 16px; border-block-start: 5px solid var(--green); }
 
