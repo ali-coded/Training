@@ -4,7 +4,7 @@ import Link from "next/link";
 import { unstable_isUnrecognizedActionError as isOldPage, useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { signIn, signUp } from "@/app/auth/actions";
-import { checkCredentials, type AuthError } from "@/lib/auth";
+import { checkCredentials, cleanName, MAX_NAME, type AuthError } from "@/lib/auth";
 import { Button } from "./Button";
 import { TextField } from "./Field";
 import { useLanguage } from "./LanguageProvider";
@@ -17,6 +17,7 @@ export function AuthForm({ mode, next, firstError }: { mode: "login" | "signup" 
   const isNew = mode === "signup";
   const isTraining = mode === "training";
   const router = useRouter();
+  const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState<AuthError | undefined>(firstError);
@@ -25,10 +26,10 @@ export function AuthForm({ mode, next, firstError }: { mode: "login" | "signup" 
 
   function submit(e: React.FormEvent) {
     e.preventDefault();
-    const problem = checkCredentials(email.trim(), password, isNew);
+    const problem = isNew && !cleanName(name) ? "name" : checkCredentials(email.trim(), password, isNew);
     if (problem) return setError(problem);
     start(async () => {
-      const result = await (isNew ? signUp : signIn)(email, password).catch((e: unknown) => ({
+      const result = await (isNew ? signUp(email, password, name) : signIn(email, password)).catch((e: unknown) => ({
         // The site was updated after this page was opened, so the server no longer knows this form.
         error: isOldPage(e) ? ("stale" as const) : ("failed" as const),
       }));
@@ -57,6 +58,7 @@ export function AuthForm({ mode, next, firstError }: { mode: "login" | "signup" 
       <PageHeading title={isNew ? a.signUpTitle : a.signInTitle} intro={isNew ? a.signUpIntro : isTraining ? a.trainingIntro : a.signInIntro} />
       <form className="sheet auth-form" onSubmit={submit} noValidate>
         {error && <Notice tone="bad" alert>{a.errors[error]}</Notice>}
+        {isNew && <TextField label={a.name} name="name" dir="auto" autoComplete="name" maxLength={MAX_NAME} value={name} onValue={setName} />}
         <TextField label={a.email} type="email" name="email" dir="ltr" autoComplete="email" maxLength={200} value={email} onValue={setEmail} />
         <TextField label={a.password} hint={isNew ? a.passwordHint : undefined} type="password" name="password" dir="ltr" autoComplete={isNew ? "new-password" : "current-password"} maxLength={72} value={password} onValue={setPassword} />
         <Button type="submit" disabled={busy}>{busy ? a.wait : isNew ? a.signUp : a.signIn}</Button>

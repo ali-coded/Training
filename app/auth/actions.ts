@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { headers } from "next/headers";
-import { checkCredentials, type AuthError, type AuthResult } from "@/lib/auth";
+import { checkCredentials, cleanName, type AuthError, type AuthResult } from "@/lib/auth";
 import { supabase } from "@/lib/supabase";
 
 function explain(code: string | undefined): AuthError {
@@ -29,13 +29,15 @@ export async function signIn(rawEmail: string, rawPassword: string): Promise<Aut
   return { done: "in" };
 }
 
-export async function signUp(rawEmail: string, rawPassword: string): Promise<AuthResult> {
+export async function signUp(rawEmail: string, rawPassword: string, rawName: string): Promise<AuthResult> {
+  const name = cleanName(rawName);
+  if (!name) return { error: "name" };
   const email = String(rawEmail).trim();
   const password = String(rawPassword);
   const problem = checkCredentials(email, password, true);
   if (problem) return { error: problem };
   const origin = (await headers()).get("origin") ?? "http://localhost:3000";
-  const { data, error } = await (await supabase()).auth.signUp({ email, password, options: { emailRedirectTo: `${origin}/auth/callback` } });
+  const { data, error } = await (await supabase()).auth.signUp({ email, password, options: { data: { full_name: name }, emailRedirectTo: `${origin}/auth/callback` } });
   if (error) return { error: explain(error.code) };
   if (!data.session) return { done: "check" };
   revalidatePath("/", "layout");

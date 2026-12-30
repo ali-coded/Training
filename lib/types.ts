@@ -41,6 +41,11 @@ export type TrainingRequest = {
   completedOn?: string;
 };
 
-export type Viewer = { id: string; email: string; isTraining: boolean };
+/** The name is empty until the person writes one. The photo address opens only for the person and their manager. */
+export type Person = { id: string; email: string; name: string; photo?: string };
+
+export type PersonWithManager = Person & { managerId?: string };
+
+export type Viewer = Person & { isTraining: boolean; hasTeam: boolean };
 
 export type Course = { id: string; ar: string; en: string; days: number };

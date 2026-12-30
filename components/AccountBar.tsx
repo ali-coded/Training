@@ -1,10 +1,12 @@
 "use client";
 
+import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useTransition } from "react";
 import { signOut } from "@/app/auth/actions";
 import { isTrainingSite, START, TRAINING_LOGIN } from "@/lib/site";
 import type { Viewer } from "@/lib/types";
+import { Avatar } from "./Avatar";
 import { Button } from "./Button";
 import { useLanguage } from "./LanguageProvider";
 
@@ -19,9 +21,10 @@ export function AccountBar({ viewer }: { viewer: Viewer }) {
   });
   return (
     <div className="account-bar no-print">
-      <p>
-        <bdi dir="ltr">{viewer.email}</bdi>
-      </p>
+      <Link className="account-link" href="/profile" aria-label={`${t.profile.title}: ${viewer.name || viewer.email}`}>
+        <Avatar person={viewer} />
+        <bdi>{viewer.name || viewer.email}</bdi>
+      </Link>
       <Button variant="quiet" disabled={busy} onClick={leave}>{t.auth.signOut}</Button>
     </div>
   );

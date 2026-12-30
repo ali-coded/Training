@@ -13,9 +13,9 @@ export function AppHeader({ viewer }: { viewer: Viewer | null }) {
   const calendar = { href: "/calendar", label: t.nav.calendar };
   const training = isTrainingSite(path);
   const employeeLinks = viewer
-    ? [{ href: EMPLOYEE_HOME, label: t.nav.request }, { href: "/requests", label: t.nav.mine }, calendar]
+    ? [{ href: EMPLOYEE_HOME, label: t.nav.request }, { href: "/requests", label: t.nav.mine }, ...(viewer.hasTeam ? [{ href: "/team", label: t.nav.team }] : []), calendar]
     : [{ href: "/login", label: t.auth.signIn }, { href: "/signup", label: t.auth.signUp }, calendar];
-  const trainingLinks = viewer?.isTraining ? [{ href: TRAINING_HOME, label: t.nav.review }] : [];
+  const trainingLinks = viewer?.isTraining ? [{ href: TRAINING_HOME, label: t.nav.review }, { href: "/training/people", label: t.nav.people }] : [];
   const links = path === START ? [] : training ? trainingLinks : employeeLinks;
   return (
     <header className="app-header">
