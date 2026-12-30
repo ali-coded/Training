@@ -14,6 +14,7 @@ export function RequestCard({ request }: { request: TrainingRequest }) {
         <div>
           <h2 dir="auto">{tx(request.course)}</h2>
           <p className="muted"><bdi>{request.name}</bdi> · <bdi dir="ltr">{request.id}</bdi></p>
+          <bdi className="request-email" dir="ltr">{request.email}</bdi>
         </div>
         <StatusBadge status={statusOf(request)} />
       </header>

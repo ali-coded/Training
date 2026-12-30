@@ -18,6 +18,7 @@ const ar = {
     employee: "بيانات الموظف",
     name: "الاسم الكامل",
     namePlaceholder: "مثال: موظف تجريبي",
+    emailHint: "مثال: name@example.com",
     civilId: "الرقم المدني",
     civilIdHint: "12 رقماً وهمياً",
     phone: "رقم الهاتف",
@@ -169,6 +170,7 @@ const ar = {
   },
   errors: {
     required: "هذا الحقل مطلوب",
+    email: "اكتب بريداً إلكترونياً صحيحاً",
     civilId: "اكتب 12 رقماً",
     phone: "اكتب 8 أرقام",
     days: "اكتب عدداً من 1 إلى 365",
@@ -197,6 +199,7 @@ const en: Dictionary = {
     employee: "Employee details",
     name: "Full name",
     namePlaceholder: "Example: Sample Employee",
+    emailHint: "Example: name@example.com",
     civilId: "Civil ID",
     civilIdHint: "12 made-up digits",
     phone: "Phone number",
@@ -343,6 +346,7 @@ const en: Dictionary = {
   },
   errors: {
     required: "This field is required",
+    email: "Enter a valid email address",
     civilId: "Enter 12 digits",
     phone: "Enter 8 digits",
     days: "Enter a number from 1 to 365",

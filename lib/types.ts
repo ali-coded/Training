@@ -22,7 +22,7 @@ export type TrainingRequest = {
   id: string;
   submittedOn: string;
   name: string;
-  /** The account that sent the request. */
+  /** Typed by the person in the request form; not verified. */
   email: string;
   civilId: string;
   phone: string;

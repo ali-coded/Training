@@ -82,6 +82,7 @@ export function RequestForm({ courses }: { courses: Course[] }) {
       <form ref={form} className="sheet" onSubmit={submit} noValidate>
         <Section title={f.employee}>
           <TextField wide label={f.name} placeholder={f.namePlaceholder} value={values.name} error={errors.name} onValue={(name) => set({ name })} maxLength={80} autoComplete="off" />
+          <TextField wide label={t.auth.email} hint={f.emailHint} type="email" value={values.email} error={errors.email} onValue={(email) => set({ email })} maxLength={100} autoComplete="off" dir="ltr" />
           <TextField label={f.civilId} hint={f.civilIdHint} value={values.civilId} error={errors.civilId} onValue={(v) => set({ civilId: digitsOnly(v, 12) })} inputMode="numeric" autoComplete="off" dir="ltr" />
           <TextField label={f.phone} hint={f.phoneHint} value={values.phone} error={errors.phone} onValue={(v) => set({ phone: digitsOnly(v, 8) })} type="tel" autoComplete="off" dir="ltr" />
           <SelectField wide label={f.category} value={values.category} error={errors.category} options={localized(categories)} onValue={(category) => set({ category })} />

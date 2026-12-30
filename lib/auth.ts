@@ -5,8 +5,10 @@ export type AuthResult = { done: "in" | "check" } | { error: AuthError };
 
 export const MIN_PASSWORD = 8;
 
+export const isEmail = (value: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+
 export function checkCredentials(email: string, password: string, isNew: boolean): AuthError | null {
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return "email";
+  if (!isEmail(email)) return "email";
   if (password.length < (isNew ? MIN_PASSWORD : 1)) return "password";
   return null;
 }

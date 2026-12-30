@@ -126,6 +126,7 @@ export async function insertRequest(input: RequestInput): Promise<string | null>
       .from("requests")
       .insert({
         employee_name: input.name,
+        employee_email: input.email,
         civil_id: input.civilId,
         phone: input.phone,
         job_category: input.category,

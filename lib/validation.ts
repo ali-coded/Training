@@ -1,9 +1,11 @@
+import { isEmail } from "./auth";
 import { OTHER } from "./catalog";
 import { today } from "./dates";
 import type { CheckId, Decision } from "./types";
 
 export type ErrorKey =
   | "required"
+  | "email"
   | "civilId"
   | "phone"
   | "days"
@@ -34,6 +36,7 @@ const isSignature = (value: string) => value.length < 200_000 && /^data:image\/p
 /** What the request form sends. */
 export const emptyRequest = {
   name: "",
+  email: "",
   civilId: "",
   phone: "",
   category: "",
@@ -71,6 +74,7 @@ export function validateRequest(v: RequestInput): Errors<keyof RequestInput> {
   for (const key of ["name", "category", "department", "specialization", "course", "manager"] as const) {
     if (!v[key].trim()) errors[key] = "required";
   }
+  if (!isEmail(v.email.trim())) errors.email = "email";
   if (!isCivilId(v.civilId)) errors.civilId = "civilId";
   if (!isPhone(v.phone)) errors.phone = "phone";
   if (v.course === OTHER && !v.customCourse.trim()) errors.customCourse = "required";
