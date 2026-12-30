@@ -10,6 +10,14 @@ export const departments: Option[] = [
   { id: "engineering", ar: "الإدارة الهندسية", en: "Engineering" },
 ];
 
+/** Job categories. The training department reviews each one separately. */
+export const categories: Option[] = [
+  { id: "middle", ar: "وسطى", en: "Middle" },
+  { id: "senior", ar: "عليا", en: "Senior" },
+  { id: "supervisory", ar: "إشرافية", en: "Supervisory" },
+  { id: "specialist", ar: "تخصصية", en: "Specialist" },
+];
+
 export const specializations: Option[] = [
   { id: "computing", ar: "حاسوب وتقنية معلومات", en: "Computing and IT" },
   { id: "administration", ar: "إدارة وأعمال", en: "Administration and business" },

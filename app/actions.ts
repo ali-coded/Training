@@ -1,7 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { departments, findOption, specializations } from "@/lib/catalog";
+import { categories, departments, findOption, specializations } from "@/lib/catalog";
 import { insertRequest, saveCompletion, saveDecision } from "@/lib/db";
 import type { Decision } from "@/lib/types";
 import { cleanDecision, cleanRequest, hasErrors, validateDecision, validateRequest, type DecisionInput, type RequestInput } from "@/lib/validation";
@@ -14,6 +14,7 @@ const refreshAll = () => revalidatePath("/", "layout");
 export async function submitRequest(raw: RequestInput): Promise<string | null> {
   const input = cleanRequest(raw);
   if (hasErrors(validateRequest(input))) return null;
+  if (!findOption(categories, input.category)) return null;
   if (!findOption(departments, input.department) || !findOption(specializations, input.specialization)) return null;
   const id = await insertRequest(input);
   if (id) refreshAll();

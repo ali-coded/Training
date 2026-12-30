@@ -1,6 +1,6 @@
 "use client";
 
-import { departments, findOption, specializations } from "@/lib/catalog";
+import { categories, departments, findOption, specializations } from "@/lib/catalog";
 import { formatDay } from "@/lib/dates";
 import { statusOf } from "@/lib/status";
 import type { TrainingRequest } from "@/lib/types";
@@ -25,8 +25,10 @@ export function RequestReview({ request }: { request: TrainingRequest }) {
       <Section title={t.training.details}>
         <DetailList
           items={[
+            { label: t.auth.email, value: request.email, numeric: true },
             { label: t.form.civilId, value: request.civilId, numeric: true },
             { label: t.form.phone, value: request.phone, numeric: true },
+            { label: t.form.category, value: findOption(categories, request.category)?.[lang] ?? t.training.noCategory },
             { label: t.form.department, value: findOption(departments, request.department)?.[lang] ?? "" },
             { label: t.form.specialization, value: findOption(specializations, request.specialization)?.[lang] ?? "" },
             { label: t.form.courseName, value: tx(request.course) },

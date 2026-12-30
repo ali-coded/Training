@@ -11,8 +11,10 @@ type RequestRow = {
   id: number;
   submitted_on: string;
   employee_name: string;
+  employee_email: string;
   civil_id: string;
   phone: string;
+  job_category: string | null;
   department: string;
   specialization: string;
   custom_course: string | null;
@@ -42,8 +44,10 @@ function toRequest(row: RequestRow): TrainingRequest {
     id: toId(row.id),
     submittedOn: row.submitted_on,
     name: row.employee_name,
+    email: row.employee_email,
     civilId: row.civil_id,
     phone: row.phone,
+    category: row.job_category ?? "",
     department: row.department,
     specialization: row.specialization,
     course: row.courses ? { ar: row.courses.name_ar, en: row.courses.name_en } : (row.custom_course ?? ""),
@@ -86,7 +90,7 @@ export async function listCourses(): Promise<Course[] | null> {
   }
 }
 
-/** For the training department. */
+/** For the training department, newest first. */
 export const listAllRequests = () => listRequests();
 
 export const listOwnRequests = (userId: string) => listRequests(userId);
@@ -124,6 +128,7 @@ export async function insertRequest(input: RequestInput): Promise<string | null>
         employee_name: input.name,
         civil_id: input.civilId,
         phone: input.phone,
+        job_category: input.category,
         department: input.department,
         specialization: input.specialization,
         course_id: other ? null : Number(input.course),

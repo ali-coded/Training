@@ -3,7 +3,7 @@
 import { useRef, useState, useTransition } from "react";
 import { flushSync } from "react-dom";
 import { submitRequest } from "@/app/actions";
-import { departments, OTHER, specializations } from "@/lib/catalog";
+import { categories, departments, OTHER, specializations } from "@/lib/catalog";
 import type { Course } from "@/lib/types";
 import { digitsOnly, emptyRequest, hasErrors, validateRequest, type Errors, type RequestInput } from "@/lib/validation";
 import { Button } from "./Button";
@@ -84,6 +84,7 @@ export function RequestForm({ courses }: { courses: Course[] }) {
           <TextField wide label={f.name} placeholder={f.namePlaceholder} value={values.name} error={errors.name} onValue={(name) => set({ name })} maxLength={80} autoComplete="off" />
           <TextField label={f.civilId} hint={f.civilIdHint} value={values.civilId} error={errors.civilId} onValue={(v) => set({ civilId: digitsOnly(v, 12) })} inputMode="numeric" autoComplete="off" dir="ltr" />
           <TextField label={f.phone} hint={f.phoneHint} value={values.phone} error={errors.phone} onValue={(v) => set({ phone: digitsOnly(v, 8) })} type="tel" autoComplete="off" dir="ltr" />
+          <SelectField wide label={f.category} value={values.category} error={errors.category} options={localized(categories)} onValue={(category) => set({ category })} />
           <SelectField label={f.department} value={values.department} error={errors.department} options={localized(departments)} onValue={(department) => set({ department })} />
           <SelectField label={f.specialization} value={values.specialization} error={errors.specialization} options={localized(specializations)} onValue={(specialization) => set({ specialization })} />
         </Section>

@@ -22,8 +22,12 @@ export type TrainingRequest = {
   id: string;
   submittedOn: string;
   name: string;
+  /** The account that sent the request. */
+  email: string;
   civilId: string;
   phone: string;
+  /** Job category; empty in requests sent before the field existed. */
+  category: string;
   department: string;
   specialization: string;
   course: Text;

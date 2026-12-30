@@ -36,6 +36,7 @@ export const emptyRequest = {
   name: "",
   civilId: "",
   phone: "",
+  category: "",
   department: "",
   specialization: "",
   /** Course id, or "other" together with customCourse. */
@@ -67,7 +68,7 @@ export const checkIds: CheckId[] = ["specialization", "forms", "signatures"];
 
 export function validateRequest(v: RequestInput): Errors<keyof RequestInput> {
   const errors: Errors<keyof RequestInput> = {};
-  for (const key of ["name", "department", "specialization", "course", "manager"] as const) {
+  for (const key of ["name", "category", "department", "specialization", "course", "manager"] as const) {
     if (!v[key].trim()) errors[key] = "required";
   }
   if (!isCivilId(v.civilId)) errors.civilId = "civilId";
