@@ -26,7 +26,7 @@ export function DecisionSummary({ request, decision, audience }: {
       { label: t.decisionInfo.dates, value: t.dateRange(start, end) },
       { label: t.form.duration, value: t.days(request.days) },
     );
-  } else {
+  } else if (decision.outcome === "rejected") {
     items.push({ label: t.training.reason, value: decision.reason ?? "" });
   }
 
@@ -36,6 +36,9 @@ export function DecisionSummary({ request, decision, audience }: {
         <Notice tone="good" title={t.exemption.title}>
           {audience === "employee" ? t.exemption.text(start, end) : t.exemption.officerText(start, end)}
         </Notice>
+      )}
+      {status === "full" && (
+        <Notice tone="warn" title={t.status.full}>{audience === "employee" ? t.mine.full : t.training.fullNote}</Notice>
       )}
       {status === "completed" && (
         <Notice tone="good" title={audience === "employee" ? t.mine.certificateReady : t.status.completed}>

@@ -153,7 +153,11 @@ export async function saveDecision(id: string, outcome: Decision["outcome"], inp
   const number = fromId(id);
   if (number === null) return false;
   const signed = { decision: outcome, officer_name: input.officer, officer_signature: input.signature };
-  const rest = outcome === "approved" ? { venue: input.venue, start_date: input.startDate, end_date: input.endDate } : { rejection_reason: input.reason };
+  const rest = {
+    approved: { venue: input.venue, start_date: input.startDate, end_date: input.endDate },
+    rejected: { rejection_reason: input.reason },
+    full: {},
+  }[outcome];
   try {
     const { data, error } = await (await supabase()).from("requests").update({ ...signed, ...rest }).eq("id", number).is("decision", null).select("id");
     if (error) return Boolean(failed("save decision", error));

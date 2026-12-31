@@ -85,9 +85,11 @@ export function DecisionForm({ request }: { request: TrainingRequest }) {
       <div className="sheet-foot">
         {hasErrors(errors) && <Notice tone="bad" alert>{d.fix}</Notice>}
         {saveFailed && <Notice tone="bad" alert>{t.saveError}</Notice>}
+        <p className="field-hint">{d.fullHint}</p>
         <div className="button-row">
           <Button disabled={saving} onClick={() => decide("approved")}>{saving ? t.saving : d.approve}</Button>
           <Button variant="danger" disabled={saving} onClick={() => decide("rejected")}>{d.reject}</Button>
+          <Button variant="secondary" disabled={saving} onClick={() => decide("full")}>{d.full}</Button>
         </div>
       </div>
     </div>

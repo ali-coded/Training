@@ -22,7 +22,7 @@ export async function submitRequest(raw: RequestInput): Promise<string | null> {
 }
 
 export async function decideRequest(id: string, outcome: Decision["outcome"], raw: DecisionInput): Promise<boolean> {
-  if (outcome !== "approved" && outcome !== "rejected") return false;
+  if (outcome !== "approved" && outcome !== "rejected" && outcome !== "full") return false;
   const input = cleanDecision(raw);
   if (hasErrors(validateDecision(input, outcome))) return false;
   const saved = await saveDecision(String(id), outcome, input);

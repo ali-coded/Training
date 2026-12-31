@@ -94,7 +94,7 @@ export function validateDecision(v: DecisionInput, outcome: Decision["outcome"])
     else if (v.startDate < today()) errors.startDate = "startInPast";
     if (!isDay(v.endDate)) errors.endDate = "required";
     else if (v.endDate < v.startDate) errors.endDate = "endBeforeStart";
-  } else if (!v.reason.trim()) {
+  } else if (outcome === "rejected" && !v.reason.trim()) {
     errors.reason = "required";
   }
   if (!v.officer.trim()) errors.officer = "required";

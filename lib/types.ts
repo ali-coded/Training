@@ -3,12 +3,13 @@ export type Lang = "ar" | "en";
 /** Course names are bilingual; anything a person types is a plain string. */
 export type Text = string | { ar: string; en: string };
 
-export type Status = "pending" | "approved" | "rejected" | "completed";
+export type Status = "pending" | "approved" | "rejected" | "full" | "completed";
 
 export type CheckId = "specialization" | "forms" | "signatures";
 
 export type Decision = {
-  outcome: "approved" | "rejected";
+  /** "full": the course has no places left. */
+  outcome: "approved" | "rejected" | "full";
   officer: string;
   signature: string;
   decidedOn: string;

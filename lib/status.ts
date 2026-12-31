@@ -11,6 +11,6 @@ export function completionDay(request: TrainingRequest): string | null {
 
 export function statusOf(request: TrainingRequest): Status {
   if (!request.decision) return "pending";
-  if (request.decision.outcome === "rejected") return "rejected";
+  if (request.decision.outcome !== "approved") return request.decision.outcome;
   return completionDay(request) ? "completed" : "approved";
 }
