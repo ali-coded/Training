@@ -111,7 +111,7 @@ button { cursor: pointer; }
 .section-body > .details, .signature-images, .field-wide { grid-column: 1 / -1; }
 .choices { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
 .choice { border-block-start: 4px solid var(--gold); padding: 28px 24px; display: grid; gap: 20px; grid-template-rows: 1fr auto; }
-.thank-you { margin-block-start: 28px; padding: 20px 24px; text-align: center; background: var(--gold-soft); border: 1px solid var(--gold); border-radius: var(--radius); }
+.thank-you { position: relative; z-index: 2; margin-block-start: calc(28px + 3lh); padding: 20px 24px; text-align: center; background: var(--gold-soft); border: 1px solid var(--gold); border-radius: var(--radius); }
 .thank-you p { max-width: none; margin: 0; }
 .thank-you p:first-child { color: var(--gold-deep); font-size: 1.25rem; font-weight: 700; }
 .choice .button { min-height: 60px; font-size: 1.1rem; }
