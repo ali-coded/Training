@@ -23,7 +23,10 @@ export function AccountBar({ viewer }: { viewer: Viewer }) {
     <div className="account-bar no-print">
       <Link className="account-link" href="/profile" aria-label={viewer.name ? `${t.profile.title}: ${viewer.name}` : t.profile.title}>
         <Avatar person={viewer} />
-        {viewer.name && <bdi>{viewer.name}</bdi>}
+        <span className="person-text">
+          <span>{t.profile.title}</span>
+          {viewer.name && <bdi className="request-id">{viewer.name}</bdi>}
+        </span>
       </Link>
       <Button variant="quiet" disabled={busy} onClick={leave}>{t.auth.signOut}</Button>
     </div>

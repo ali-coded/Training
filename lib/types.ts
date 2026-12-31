@@ -50,3 +50,10 @@ export type PersonWithManager = Person & { managerId?: string };
 export type Viewer = Person & { isTraining: boolean; hasTeam: boolean };
 
 export type Course = { id: string; ar: string; en: string; days: number };
+
+/** One line in the "my courses" list of the personal account. */
+export type CourseProgress = Pick<TrainingRequest, "id" | "course" | "submittedOn"> & {
+  status: Status;
+  startDate?: string;
+  endDate?: string;
+};
