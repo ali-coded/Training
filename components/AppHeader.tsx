@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { EMPLOYEE_HOME, isTrainingSite, START, TRAINING_HOME } from "@/lib/site";
 import type { Viewer } from "@/lib/types";
+import { Brand } from "./Brand";
 import { useLanguage } from "./LanguageProvider";
 import { LanguageToggle } from "./LanguageToggle";
 
@@ -21,7 +22,7 @@ export function AppHeader({ viewer }: { viewer: Viewer | null }) {
     <header className="app-header">
       <a className="skip-link" href="#main">{t.skip}</a>
       <div className="app-header-inner">
-        <Link className="brand" href={START}>{training ? t.trainingSiteName : t.siteName}</Link>
+        <Brand name={t.organization} note={training ? t.trainingSiteName : undefined} />
         {links.length > 0 && (
           <nav aria-label={t.nav.label}>
             {links.map((link) => (

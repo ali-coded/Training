@@ -4,12 +4,13 @@ import type { CheckId, Lang, Status } from "./types";
 import type { Match } from "./catalog";
 
 const ar = {
+  organization: "ديوان الخدمة المدنية - مركز تنمية الموارد البشرية",
   siteName: "طلبات الدورات التدريبية",
   trainingSiteName: "إدارة التدريب",
   nav: { label: "التنقل الرئيسي", request: "طلب دورة", review: "مراجعة الطلبات", mine: "طلباتي", team: "فريقي", people: "الموظفون", calendar: "التقويم" },
   skip: "انتقل إلى المحتوى",
   start: {
-    title: "أهلاً بك في موقع طلبات الدورات",
+    title: "أهلاً بك في موقع طلبات الدورات التدريبية",
     intro: "اختر الموقع الذي تريد الدخول إليه.",
     applicant: "مقدّم الطلب",
     applicantText: "قدّم طلب دورة، وتابع القرار، واعرض شهادتك.",
@@ -227,12 +228,13 @@ const ar = {
 export type Dictionary = typeof ar;
 
 const en: Dictionary = {
+  organization: "Civil Service Commission - Human Resources Development Center",
   siteName: "Training Requests",
   trainingSiteName: "Training Department",
   nav: { label: "Main navigation", request: "Request a course", review: "Review requests", mine: "My requests", team: "My team", people: "Employees", calendar: "Calendar" },
   skip: "Skip to content",
   start: {
-    title: "Welcome to training requests",
+    title: "Welcome to the training course requests site",
     intro: "Choose the site you want to open.",
     applicant: "Applicant",
     applicantText: "Request a course, follow the decision and view your certificate.",

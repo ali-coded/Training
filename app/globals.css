@@ -56,7 +56,9 @@ button { cursor: pointer; }
   max-width: 1160px; margin: auto; padding: 12px 20px;
   display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 10px 24px;
 }
-.brand { justify-self: start; display: inline-flex; align-items: center; min-height: 44px; color: #fff; text-decoration: none; font-weight: 700; font-size: 1.1rem; }
+.brand { justify-self: start; display: inline-flex; align-items: center; gap: 12px; min-height: 48px; min-width: 0; color: #fff; text-decoration: none; font-weight: 700; font-size: clamp(0.92rem, 0.8rem + 0.5vw, 1.1rem); line-height: 1.4; text-wrap: balance; }
+.brand img { flex: none; width: 48px; height: 48px; border-radius: 50%; }
+.brand small { display: block; color: var(--gold); font-size: 0.9em; font-weight: 600; }
 .brand:hover { text-decoration: underline; }
 .app-header nav { grid-column: 1 / -1; grid-row: 2; display: flex; gap: 4px; }
 .app-header nav a {
@@ -254,8 +256,9 @@ button { cursor: pointer; }
   .calendar-month { display: inline; }
   .section-body { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-@media (min-width: 820px) {
+@media (min-width: 1100px) {
   .app-header-inner { grid-template-columns: auto 1fr auto; }
+  .brand { max-width: 430px; }
   .app-header nav { grid-column: 2; grid-row: 1; }
   .app-header nav a { flex: none; padding-inline: 16px; font-size: 1rem; }
 }
@@ -264,6 +267,10 @@ button { cursor: pointer; }
   .desk-back { display: none; }
 }
 @media (max-width: 480px) {
+  .app-header-inner { padding-inline: 14px; column-gap: 12px; }
+  .brand { gap: 8px; font-size: 0.8rem; }
+  .brand img { width: 40px; height: 40px; }
+  .lang-toggle { padding-inline: 10px; font-size: 0.9rem; }
   .page { padding-inline: 14px; }
   .section, .sheet-head, .sheet-foot, .card-body { padding-inline: 16px; }
   .sheet-foot > .button, .sheet-foot .button-row, .sheet-foot .button-row .button { width: 100%; }
