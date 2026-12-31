@@ -7,7 +7,7 @@ import { useLanguage } from "./LanguageProvider";
 
 const WIDTH = 600;
 const HEIGHT = 180;
-const INK = "#1b3a8f";
+const INK = "#31373a";
 /** Shorter marks are treated as an accidental tap, not a signature. */
 const MIN_LENGTH = 60;
 
