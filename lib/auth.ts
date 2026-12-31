@@ -19,5 +19,13 @@ export function checkCredentials(email: string, password: string, isNew: boolean
   return null;
 }
 
+export type PasswordError = "current" | "wrong" | "short" | "same" | "mismatch" | "tooMany" | "stale" | "failed";
+
+export function checkNewPassword(current: string, next: string): PasswordError | null {
+  if (!current) return "current";
+  if (next.length < MIN_PASSWORD) return "short";
+  return next === current ? "same" : null;
+}
+
 /** Only pages of this site may follow a sign-in. */
 export const safeNext = (value: unknown) => (typeof value === "string" && /^\/(?!\/)[A-Za-z0-9/-]*$/.test(value) ? value : EMPLOYEE_HOME);

@@ -1,5 +1,5 @@
 import type { ErrorKey } from "./validation";
-import type { AuthError } from "./auth";
+import type { AuthError, PasswordError } from "./auth";
 import type { CheckId, Lang, Status } from "./types";
 import type { Match } from "./catalog";
 
@@ -152,6 +152,25 @@ const ar = {
       stale: "تم تحديث الموقع بعد أن فتحت هذه الصفحة. حدّث الصفحة ثم حاول مرة أخرى.",
       failed: "تعذّر إكمال الطلب. تأكد من الاتصال ثم حاول مرة أخرى.",
     } satisfies Record<AuthError, string>,
+  },
+  password: {
+    title: "تغيير كلمة المرور",
+    hint: "بعد التغيير يخرج حسابك من الأجهزة الأخرى.",
+    current: "كلمة المرور الحالية",
+    next: "كلمة المرور الجديدة",
+    again: "أعد كتابة كلمة المرور الجديدة",
+    save: "تغيير كلمة المرور",
+    saved: "تم تغيير كلمة المرور. استخدم الجديدة عند الدخول القادم.",
+    errors: {
+      current: "اكتب كلمة المرور الحالية.",
+      wrong: "كلمة المرور الحالية غير صحيحة.",
+      short: "كلمة المرور الجديدة قصيرة أو سهلة. اكتب 8 أحرف على الأقل.",
+      same: "كلمة المرور الجديدة هي نفسها الحالية. اختر كلمة أخرى.",
+      mismatch: "كلمتا المرور الجديدتان غير متطابقتين.",
+      tooMany: "محاولات كثيرة. انتظر قليلاً ثم حاول مرة أخرى.",
+      stale: "تم تحديث الموقع بعد أن فتحت هذه الصفحة. حدّث الصفحة ثم حاول مرة أخرى.",
+      failed: "تعذّر تغيير كلمة المرور. تأكد من الاتصال ثم حاول مرة أخرى.",
+    } satisfies Record<PasswordError, string>,
   },
   profile: {
     title: "حسابي الشخصي",
@@ -386,6 +405,25 @@ const en: Dictionary = {
       link: "The link did not finish opening. Your account may be confirmed already, so try signing in.",
       stale: "The site was updated after you opened this page. Refresh the page, then try again.",
       failed: "Could not finish. Check the connection and try again.",
+    },
+  },
+  password: {
+    title: "Change password",
+    hint: "Your account is signed out on other devices after the change.",
+    current: "Current password",
+    next: "New password",
+    again: "New password again",
+    save: "Change password",
+    saved: "Your password was changed. Use the new one next time you sign in.",
+    errors: {
+      current: "Enter your current password.",
+      wrong: "The current password is not correct.",
+      short: "The new password is too short or too easy. Use at least 8 characters.",
+      same: "The new password is the same as the current one. Choose another.",
+      mismatch: "The two new passwords do not match.",
+      tooMany: "Too many attempts. Wait a little, then try again.",
+      stale: "The site was updated after you opened this page. Refresh the page, then try again.",
+      failed: "Could not change the password. Check the connection and try again.",
     },
   },
   profile: {

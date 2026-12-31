@@ -6,6 +6,7 @@ import { MyCourses } from "./MyCourses";
 import { NameForm } from "./NameForm";
 import { Notice } from "./Notice";
 import { PageHeading } from "./PageHeading";
+import { PasswordForm } from "./PasswordForm";
 import { PersonLine } from "./PersonLine";
 import { PhotoPicker } from "./PhotoPicker";
 import { Section } from "./Section";
@@ -22,6 +23,7 @@ export function ProfileView({ viewer, manager, courses }: { viewer: Person; mana
         </Section>
         <Section title={t.profile.photo} hint={t.profile.privacy}><PhotoPicker person={viewer} /></Section>
         <Section title={t.auth.name}><NameForm name={viewer.name} /></Section>
+        <Section title={t.password.title} hint={t.password.hint}><PasswordForm email={viewer.email} /></Section>
         <Section title={t.profile.manager} hint={t.profile.managerHint}>
           {manager ? <PersonLine person={manager} /> : <p>{t.profile.noManager}</p>}
         </Section>
