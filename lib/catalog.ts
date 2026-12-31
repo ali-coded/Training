@@ -12,10 +12,11 @@ export const departments: Option[] = [
 
 /** Job categories. The training department reviews each one separately. */
 export const categories: Option[] = [
-  { id: "middle", ar: "وسطى", en: "Middle" },
   { id: "senior", ar: "عليا", en: "Senior" },
+  { id: "middle", ar: "وسطى", en: "Middle" },
   { id: "supervisory", ar: "إشرافية", en: "Supervisory" },
   { id: "specialist", ar: "تخصصية", en: "Specialist" },
+  { id: "development", ar: "كوادر تطوير", en: "Development cadres" },
 ];
 
 export const specializations: Option[] = [
